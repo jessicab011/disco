@@ -120,7 +120,7 @@ def exibir_painel_bi():
         cursor.execute("""
             SELECT disco.nome, SUM(vendas.quantidade)
             FROM vendas
-            INNER JOIN discos ON vendas.id_disco = disco.id
+            INNER JOIN disco ON vendas.id_disco = disco.id
             GROUP BY disco.nome
             ORDER BY SUM(vendas.quantidade) DESC
             LIMIT 1

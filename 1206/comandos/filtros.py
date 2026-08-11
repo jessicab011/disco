@@ -12,7 +12,7 @@ def buscar_discos():
             WHERE ativo = 1 AND(
                 LOWER(nome) LIKE %s OR
                 LOWER(artista) LIKE %s OR
-                LOWER(categoria) LIKE %s OR                )
+                LOWER(categoria) LIKE %s )
         """, (f"%{termo_busca}%", f"%{termo_busca}%", f"%{termo_busca}%"))
         resultados = cursor.fetchall()
 
