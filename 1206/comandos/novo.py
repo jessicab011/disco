@@ -37,6 +37,6 @@ def rep_em_lote (qtd_add, *ids_alvo):
         conexao.rollback()
         print(f"Erro fatal de banco de dados: {erro}")
     finally:
-        if 'conexao' in locals and conexao.is_connected():
+        if 'conexao' in locals() and conexao.is_connected():
             cursor.close()
             conexao.close()    
