@@ -181,7 +181,7 @@ def alt_inf():
 
         novo_nome = input(f"Alterar nome do disco [{disco[0]}] para: ").strip() or disco[0]
         novo_artista = input(f"Alterar nome do artista [{disco[1]}] para: ").strip() or disco[1]
-        
+        nova_categoria = input (f"Alterar categoria [{disco[3]}] para: ").strip() or disco[3]
         try:
             novo_ano = int(input(f"Alterar ano de publicação [{disco[2]}] para: ")) or disco[2]
         except ValueError:
@@ -190,9 +190,9 @@ def alt_inf():
         
         cursor.execute("""
         UPDATE disco
-        SET nome = %s, artista = %s, ano = %s 
+        SET nome = %s, artista = %s, ano = %s, categoria = %s
         WHERE id = %s
-        """, (novo_nome, novo_artista, novo_ano, id_produto))
+        """, (novo_nome, novo_artista, novo_ano, nova_categoria, id_produto))
 
         conexao.commit()
         print(f"Alterado com sucesso")
